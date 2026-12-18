@@ -1,37 +1,32 @@
 # MotionAI
 
-**生成AIでバーチャルキャラクターに動きを与える．**
+生成AIでバーチャルキャラクターに動きを与える．
 
 [English](README.md) · [はじめに](#クイックスタート) · [関連プロジェクト](#関連プロジェクト)
 
-MotionAIは，生成AIとバーチャルキャラクターの身体表現をつなぐTAKAGO LAB.のオープンソースプロジェクトです．モーション生成・認識・自律動作を共通のサーバとSDKにまとめ，デスクトップやXRなどのさまざまな環境から利用できます．
+MotionAIは，モーション生成・認識・自律動作を扱うTAKAGO LAB.のオープンソースプロジェクトです．共通のサーバとSDKを通じて，デスクトップ，Unity，XRなどの環境で利用できます．
 
 ## 特徴
 
-- テキストや音声による指示からVRMAを生成．
-- カメラや映像から身体動作を取得し，VRMAに変換．
-- VRMAの動作を自然言語で説明．
-- キャラクターの現在姿勢を考慮した連続モーション生成．
-- 既存のモーションを繰り返すだけでなく，再生と並行して新しいモーションを生成するエンドレスな自律動作．
-- REST APIやリアルタイムストリーミングによるアプリケーション連携．
-- 対応するAIバックエンドのローカル実行と，共通SDKの活用．
+- テキスト・音声による指示からVRMAを生成．
+- カメラ・映像からVRMAを生成し，VRMAの動作を自然言語で説明．
+- 現在姿勢を考慮した連続モーション生成とエンドレスな自律動作．
+- REST APIとリアルタイムストリーミングによる連携，対応バックエンドのローカル実行．
 
 ## 関連プロジェクト
 
 | プロジェクト | 役割 | ダウンロード |
 | --- | --- | --- |
-| [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine) | モーション生成・認識・自律動作サーバ．**VRM Motion Engine WebConsole** を付属 | [リリース](https://github.com/takago/VRM-Motion-Engine/releases) |
-| [MotionAI-DotNet](https://github.com/takago/MotionAI-DotNet) | Engine連携用の共通C#ライブラリ | [リリース](https://github.com/takago/MotionAI-DotNet/releases) |
-| [MotionAI-StereoKit](https://github.com/takago/MotionAI-StereoKit) | XR向けSDKと **MotionAI StereoKit Demo**．Android ARM64版も提供 | [リリース・APK](https://github.com/takago/MotionAI-StereoKit/releases) |
-| [MotionAI-Unity](https://github.com/takago/MotionAI-Unity) | Unity Humanoid向けSDKと **MotionAI Unity Demo** | [リリース](https://github.com/takago/MotionAI-Unity/releases) |
-| [FusionVRM](https://github.com/takago/FusionVRM) | Engineを利用するデスクトップAIキャラクターアプリケーション | [リリース](https://github.com/takago/FusionVRM/releases) |
+| [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine) | モーションAIサーバ・WebConsole | [リリース](https://github.com/takago/VRM-Motion-Engine/releases) |
+| [MotionAI-DotNet](https://github.com/takago/MotionAI-DotNet) | 共通C# SDK，Unity・StereoKitアダプター，サンプル・デモ | [リリース・UPM・NuGet・Android APK](https://github.com/takago/MotionAI-DotNet/releases) |
+| [FusionVRM](https://github.com/takago/FusionVRM) | デスクトップAIキャラクターアプリケーション | [リリース](https://github.com/takago/FusionVRM/releases) |
 
 ### モーション処理バックエンド
 
 | バックエンド | 機能 |
 | --- | --- |
 | [text-to-vrma](https://github.com/takago/text-to-vrma) | テキスト → VRMA |
-| [voice-to-vrma](https://github.com/takago/voice-to-vrma) | 音声指示 → VRMA |
+| [voice-to-vrma](https://github.com/takago/voice-to-vrma) | 音声 → VRMA |
 | [video-to-vrma](https://github.com/takago/video-to-vrma) | カメラ・映像 → VRMA |
 | [vrma-to-text](https://github.com/takago/vrma-to-text) | VRMA → 動作の説明 |
 
@@ -39,43 +34,45 @@ MotionAIは，生成AIとバーチャルキャラクターの身体表現をつ�
 
 ```mermaid
 flowchart TD
-    subgraph Clients[クライアント]
-        SK[MotionAI StereoKit Demo] --> DN[MotionAI-DotNet]
-        UN[MotionAI Unity Demo]
-        FV[FusionVRM]
-        WEB[VRM Motion Engine WebConsole]
+    subgraph SDK[MotionAI-DotNet]
+        U[Unity Sample / Demo] --> UA[Unity Adapter]
+        S[StereoKit Sample / Demo] --> SA[StereoKit Adapter]
+        UA --> D[MotionAI Core]
+        SA --> D
     end
-    DN <-->|REST / streaming| E[VRM-Motion-Engine]
-    UN <-->|REST / streaming| E
-    FV <-->|REST / streaming| E
-    WEB <--> E
+    D <-->|REST / streaming| E[VRM-Motion-Engine]
+    F[FusionVRM] <-->|REST / streaming| E
+    W[WebConsole] <--> E
     E --> T[text-to-vrma]
     E --> V[voice-to-vrma]
     E --> C[video-to-vrma]
     E --> R[vrma-to-text]
-    UN -. 共通SDKへの移行予定 .-> DN
 ```
 
-バックエンドの依存関係はEngineが管理します．StereoKitはMotionAI-DotNetを利用しています．Unityは現在独自の連携実装を使用しており，共通ライブラリへの移行を予定しています．映像入力には対応環境でSRTも利用できます．
+Engineはバックエンドの依存関係を管理します．UnityとStereoKitはMotionAI-DotNetの共通SDKを利用し，Gitサブモジュールは不要です．映像入力には対応環境でSRTを利用できます．
 
 ## クイックスタート
 
-**1．ブラウザでEngineを試す．** [Engineの導入手順](https://github.com/takago/VRM-Motion-Engine#readme)に従って起動し，付属のWebConsoleを開きます．サンプル再生にはAI推論は不要です．生成・認識には対応するバックエンドと計算資源が必要です．
+1. [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine)を起動し，WebConsoleを開きます．オフラインのサンプル再生にAI推論は不要ですが，生成・認識には対応するバックエンドと計算資源が必要です．
+2. UnityではPackage Managerから以下のGit URLを指定し，必要に応じてSamplesからQuick StartまたはFull Demoをインポートします．
 
-**2．利用したいクライアントを選ぶ．** デスクトップ・XRなら[StereoKit](https://github.com/takago/MotionAI-StereoKit#readme)，Unity Humanoidなら[Unity](https://github.com/takago/MotionAI-Unity#readme)，デスクトップAIキャラクターなら[FusionVRM](https://github.com/takago/FusionVRM#readme)を利用します．AI機能を利用する場合は，設定済みのEngineに接続します．
+   ```text
+   https://github.com/takago/MotionAI-DotNet.git#upm-v0.3.0
+   ```
 
-**3．独自アプリケーションを開発する．** [共通C#ライブラリ](https://github.com/takago/MotionAI-DotNet#readme)や[EngineのAPI関連文書](https://github.com/takago/VRM-Motion-Engine#readme)を参照してください．
+3. StereoKitのデスクトップ・XR版は[SDKの導入手順](https://github.com/takago/MotionAI-DotNet/tree/v0.3.0)を参照してください．Android ARM64版の実験的APKとNuGetパッケージは[v0.3.0リリース](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0)から取得できます．NuGetパッケージはGitHub Releaseで配布しており，nuget.orgには未登録です．
+4. デスクトップAIキャラクターには[FusionVRM](https://github.com/takago/FusionVRM)を利用できます．
 
-Android版は開発プレビューです．導入方法や制約はStereoKitのリリースノートを参照してください．EngineのAPIキーなどの接続情報は公開しないでください．
+AI機能を利用する場合は設定済みのEngineへ接続します．APIキーなどは公開しないでください．
 
 ## 開発状況
 
-現在も開発中です．今後はUnityのMotionAI-DotNetへの移行，Blenderとの連携，XR実機での検証拡充などを予定しています．開発中はインターフェースが変更される可能性があります．
+MotionAIは開発中です．v0.3.0からUnityとStereoKitの機能はMotionAI-DotNetに統合されています．旧単独リポジトリはレガシー扱いとし，新規開発には統合SDKを利用してください．今回のリリースではAndroid実機およびUnity IL2CPP/AOTの互換性は未検証です．インターフェースは変更される場合があります．
 
-このリポジトリはプロジェクト全体の紹介・導入窓口です．一括インストーラやモノレポではありません．各ソフトウェアのソースコード・リリース・動作要件・詳細文書はそれぞれのリポジトリを参照してください．個別の不具合は該当するリポジトリのIssueへお願いします．
+このリポジトリはプロジェクト全体の紹介・導入窓口であり，一括インストーラではありません．個々の動作要件，詳細文書，不具合報告先は各リポジトリを参照してください．
 
 ## ライセンス
 
-このポータルには[MIT License](LICENSE)を適用します．個々のソフトウェア，モデル，素材にはそれぞれのライセンスや利用条件が適用されます．
+このポータルには[MIT License](LICENSE)を適用します．各ソフトウェア，モデル，素材にはそれぞれのライセンスや利用条件が適用されます．
 
-Developed by **TAKAGO LAB.**
+Developed by TAKAGO LAB.
