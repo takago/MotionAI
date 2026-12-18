@@ -17,9 +17,11 @@ An open-source project by TAKAGO LAB.
 
 ## See it in action
 
-| Demo 1 | Demo 2 |
+Both videos demonstrate MotionAI in use with [FusionVRM](https://github.com/takago/FusionVRM), a desktop AI character application.
+
+| FusionVRM Demo 1 | FusionVRM Demo 2 |
 | :---: | :---: |
-| [![MotionAI demo 1](https://i.ytimg.com/vi/Lx7I9qF3LtU/hqdefault.jpg)](https://youtu.be/Lx7I9qF3LtU) | [![MotionAI demo 2](https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg)](https://youtu.be/i430Kyqmqnw) |
+| [![FusionVRM demo 1](https://i.ytimg.com/vi/Lx7I9qF3LtU/hqdefault.jpg)](https://youtu.be/Lx7I9qF3LtU) | [![FusionVRM demo 2](https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg)](https://youtu.be/i430Kyqmqnw) |
 | [Watch on YouTube](https://youtu.be/Lx7I9qF3LtU) | [Watch on YouTube](https://youtu.be/i430Kyqmqnw) |
 | VRM character: [VRoid Studio AvatarSample_A](https://hub.vroid.com/characters/2843975675147313744/models/5644550979324015604) (VRoid Project) | |
 
