@@ -1,78 +1,105 @@
-# MotionAI
+<p align="center">
+  <img src="assets/motionai-logo.png" alt="MotionAI" width="600">
+</p>
 
-Bringing AI-driven motion to virtual characters.
+<h3 align="center">Generative AI brings 3D characters to life.</h3>
 
-[日本語](README.ja.md) · [Get started](#quick-start) · [Projects](#projects)
+<p align="center">
+  <a href="README.ja.md">日本語</a> ·
+  <a href="#see-it-in-action">Videos</a> ·
+  <a href="#get-started">Get started</a> ·
+  <a href="#how-it-works">Architecture</a>
+</p>
 
-MotionAI is an open-source project by TAKAGO LAB. for motion generation, motion understanding and autonomous virtual characters. The server and reusable SDK support desktop, Unity and XR applications.
+MotionAI connects generative AI to the body motion of 3D characters. Create movement from text, speech or camera input, understand existing motion, and let characters move autonomously.
 
-## Features
+An open-source project by TAKAGO LAB.
 
-- Generate VRMA from text or spoken instructions.
-- Convert camera or video input to VRMA and describe VRMA in natural language.
-- Generate consecutive motions conditioned on the current pose, including continuous autonomous motion.
-- Integrate locally hosted AI backends through REST and real-time streaming APIs.
+## See it in action
 
-## Projects
+| Demo 1 | Demo 2 |
+| :---: | :---: |
+| [![MotionAI demo 1](https://i.ytimg.com/vi/Lx7I9qF3LtU/hqdefault.jpg)](https://youtu.be/Lx7I9qF3LtU) | [![MotionAI demo 2](https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg)](https://youtu.be/i430Kyqmqnw) |
+| [Watch on YouTube](https://youtu.be/Lx7I9qF3LtU) | [Watch on YouTube](https://youtu.be/i430Kyqmqnw) |
 
-| Project | Role | Downloads |
-| --- | --- | --- |
-| [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine) | Motion AI server and WebConsole | [Releases](https://github.com/takago/VRM-Motion-Engine/releases) |
-| [MotionAI-DotNet](https://github.com/takago/MotionAI-DotNet) | Unified C# SDK, Unity and StereoKit adapters, samples and demos | [Releases / UPM / NuGet / Android APK](https://github.com/takago/MotionAI-DotNet/releases) |
-| [FusionVRM](https://github.com/takago/FusionVRM) | Desktop AI character application | [Releases](https://github.com/takago/FusionVRM/releases) |
+## What can MotionAI do?
 
-### Motion backends
-
-| Backend | Function |
+| Input or goal | What MotionAI does |
 | --- | --- |
-| [text-to-vrma](https://github.com/takago/text-to-vrma) | Text to VRMA |
-| [voice-to-vrma](https://github.com/takago/voice-to-vrma) | Speech to VRMA |
-| [video-to-vrma](https://github.com/takago/video-to-vrma) | Camera / video to VRMA |
-| [vrma-to-text](https://github.com/takago/vrma-to-text) | VRMA to natural-language description |
+| Text or spoken instructions | Generates character motion (VRMA) |
+| Camera or video | Converts human movement into VRMA |
+| Existing VRMA animation | Describes the movement in natural language |
+| Continuous movement | Generates new motion while taking the current pose into account |
+| Autonomous characters | Generates successive motions rather than simply looping a fixed animation |
 
-## Architecture
+VRMA is the VRM Animation format for humanoid motion. Supported AI backends can run locally.
+
+## Get started
+
+Choose the environment in which you want to use MotionAI.
+
+| I want to… | Start here |
+| --- | --- |
+| Try motion AI in a web browser | [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine) — bundled WebConsole |
+| Animate a Unity Humanoid | [Unity SDK and demos](https://github.com/takago/MotionAI-DotNet) — install via Unity Package Manager |
+| Build or try a desktop / XR app | [StereoKit adapter and demo](https://github.com/takago/MotionAI-DotNet) — build from source |
+| Try the Android demo | [Download the experimental ARM64 APK](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0) |
+| Use a desktop AI character | [FusionVRM](https://github.com/takago/FusionVRM) — standalone desktop application |
+| Build my own C# application | [MotionAI-DotNet SDK](https://github.com/takago/MotionAI-DotNet) · [NuGet files on GitHub](https://github.com/takago/MotionAI-DotNet/releases) |
+
+### Unity: install the SDK
+
+In Unity, open **Window → Package Manager**, choose **Install package from git URL** (the label may vary by Unity version), and enter:
+
+```text
+https://github.com/takago/MotionAI-DotNet.git#upm-v0.3.0
+```
+
+Choose **Quick Start** or **Full Demo** from Samples if you want to try the examples. The SDK can also be used without importing either sample. See the [SDK documentation](https://github.com/takago/MotionAI-DotNet) for details.
+
+### Do I need a server?
+
+Local sample animation playback does not require an AI server. AI-powered generation, recognition and autonomous motion require a configured [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine), the appropriate backends and compute resources. Keep API keys private.
+
+## How it works
 
 ```mermaid
 flowchart TD
-    subgraph SDK[MotionAI-DotNet]
-        U[Unity samples and demo] --> UA[Unity adapter]
-        S[StereoKit samples and demo] --> SA[StereoKit adapter]
-        UA --> D[MotionAI Core]
-        SA --> D
-    end
-    D <-->|REST / streaming| E[VRM-Motion-Engine]
-    F[FusionVRM] <-->|REST / streaming| E
+    U[Unity] --> SDK[MotionAI-DotNet SDK]
+    S[StereoKit / Android] --> SDK
+    SDK <-->|API / streaming| E[VRM-Motion-Engine]
+    F[FusionVRM] <--> E
     W[WebConsole] <--> E
-    E --> T[text-to-vrma]
-    E --> V[voice-to-vrma]
-    E --> C[video-to-vrma]
-    E --> R[vrma-to-text]
+    E --> T[Text / voice / video to motion]
+    E --> R[Motion to text]
 ```
 
-The Engine manages its backend dependencies. Unity and StereoKit share the SDK in MotionAI-DotNet without Git submodules. Video capture can use SRT where supported.
+The Engine handles AI inference and motion services. MotionAI-DotNet provides a shared C# core, platform adapters, samples and demos for Unity and StereoKit. FusionVRM is a separate desktop application using the Engine.
 
-## Quick start
+## Projects
 
-1. Start [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine) and open its WebConsole. Offline sample playback does not require AI inference; generation and recognition require the relevant backends and resources.
-2. For Unity, install the following Git URL in Unity Package Manager and optionally import Quick Start or Full Demo from Samples:
+| Repository | Role |
+| --- | --- |
+| [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine) | Motion AI server and WebConsole |
+| [MotionAI-DotNet](https://github.com/takago/MotionAI-DotNet) | C# SDK, Unity and StereoKit adapters, samples and demos |
+| [FusionVRM](https://github.com/takago/FusionVRM) | Desktop AI character application |
 
-   ```text
-   https://github.com/takago/MotionAI-DotNet.git#upm-v0.3.0
-   ```
+<details>
+<summary>Motion inference backends</summary>
 
-3. For StereoKit desktop/XR development, follow the [SDK instructions](https://github.com/takago/MotionAI-DotNet/tree/v0.3.0). An experimental Android ARM64 APK and NuGet packages are available from the [v0.3.0 release](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0). NuGet packages are Release assets, not published to nuget.org.
-4. For a desktop AI character application, see [FusionVRM](https://github.com/takago/FusionVRM).
+- [text-to-vrma](https://github.com/takago/text-to-vrma) — text to motion
+- [voice-to-vrma](https://github.com/takago/voice-to-vrma) — speech to motion
+- [video-to-vrma](https://github.com/takago/video-to-vrma) — video to motion
+- [vrma-to-text](https://github.com/takago/vrma-to-text) — motion understanding
 
-Connect clients to a configured Engine for AI-powered features. Keep API keys private.
+</details>
 
-## Project status
+[Engine releases](https://github.com/takago/VRM-Motion-Engine/releases) · [SDK releases](https://github.com/takago/MotionAI-DotNet/releases) · [FusionVRM releases](https://github.com/takago/FusionVRM/releases)
 
-MotionAI is under active development. Unity and StereoKit integration has moved to MotionAI-DotNet as of v0.3.0. The former standalone repositories are legacy projects; use the unified SDK for new development. Android hardware operation and Unity IL2CPP/AOT compatibility remain unverified for this release. Interfaces may change.
+## Project status and license
 
-This repository is the project portal, not an installer. See each component for requirements, documentation and issue reporting.
+MotionAI is under active development. The former standalone Unity and StereoKit projects have moved to MotionAI-DotNet. Android device operation and Unity IL2CPP/AOT compatibility have not yet been verified for SDK v0.3.0. NuGet files are distributed through GitHub Releases, not nuget.org.
 
-## License
+This repository is the project portal, not an installer. See the individual repositories for requirements, documentation and issue reporting. The portal is licensed under the [MIT License](LICENSE); individual software, models and assets may have separate terms.
 
-The portal is licensed under the [MIT License](LICENSE). Individual software, models and assets have their own license terms.
-
-Developed by TAKAGO LAB.
+<p align="center">Developed by <strong>TAKAGO LAB.</strong></p>
