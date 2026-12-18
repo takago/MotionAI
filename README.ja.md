@@ -8,7 +8,7 @@
   <a href="README.md">English</a> ·
   <a href="#対応プラットフォーム">対応環境</a> ·
   <a href="#デモ動画">デモ動画</a> ·
-  <a href="#採用ai技術">採用AI技術</a> ·
+  <a href="#採用技術と謝辞">採用技術と謝辞</a> ·
   <a href="#使ってみる">使ってみる</a> ·
   <a href="#システム構成">システム構成</a>
 </p>
@@ -43,19 +43,17 @@ MotionAIは，ゲームやVR・MR空間，デスクトップで3Dキャラクタ
 - **自律動作** — LLMとモーション認識を組み合わせ，次の動作を計画・生成．
 - **共通SDK・ローカル運用** — Unity／StereoKit向けAdapterと共通C# Core．対応AIバックエンドをローカルで運用可能．
 
-## 採用AI技術
-
-*Powered by AI Research*
+## 採用技術と謝辞
 
 MotionAIは次の研究成果・AI技術を統合しています．
 
-| 技術（公式プロジェクト） | 開発元・研究者 | 用途 |
-| --- | --- | --- |
-| [ARDY](https://research.nvidia.com/labs/sil/projects/ardy/)（SIGGRAPH 2026） | NVIDIA Research / ETH Zürich（Zhao et al.） | 姿勢条件付きモーション生成 |
-| [MG-MotionLLM](https://github.com/BizhuWu/MG-MotionLLM)（CVPR 2025） | 深圳大学・ノッティンガム大学（寧波校を含む）・シンガポール国立大学・中山大学の研究者（Wu et al.） | モーション認識・説明 |
-| [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR) | NaturalPad / LAAS-CNRS（Adjel, Chalabi, Bonnet） | 3D人体姿勢推定 |
-| [RF-DETR](https://github.com/roboflow/rf-detr)（ICLR 2026） | Roboflow ほか（Robinson et al.） | 人物検出 |
-| [Silero VAD](https://github.com/snakers4/silero-vad) | Silero Team | 発声区間の検出 |
+| 開発元・研究機関 | 採用技術 | 用途 | 発表先 |
+| --- | --- | --- | --- |
+| NVIDIA Research / ETH Zürich（Zhao et al.） | [ARDY](https://research.nvidia.com/labs/sil/projects/ardy/) | 姿勢条件付きモーション生成 | SIGGRAPH 2026 |
+| 深圳大学・ノッティンガム大学（寧波校を含む）・シンガポール国立大学・中山大学の研究者（Wu et al.） | [MG-MotionLLM](https://github.com/BizhuWu/MG-MotionLLM) | モーション認識・説明 | CVPR 2025 |
+| NaturalPad / LAAS-CNRS（Adjel, Chalabi, Bonnet） | [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR) | 3D人体姿勢推定 | — |
+| Roboflow ほか（Robinson et al.） | [RF-DETR](https://github.com/roboflow/rf-detr) | 人物検出 | ICLR 2026 |
+| Silero Team | [Silero VAD](https://github.com/snakers4/silero-vad) | 発声区間の検出 | — |
 
 InstantHMRはMetaの[SAM 3D Body](https://github.com/facebookresearch/sam-3d-body)のアノテーションと[MHR](https://github.com/facebookresearch/MHR)人体モデルを利用しています．
 

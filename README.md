@@ -8,7 +8,7 @@
   <a href="README.ja.md">日本語</a> ·
   <a href="#supported-platforms">Platforms</a> ·
   <a href="#see-it-in-action">Videos</a> ·
-  <a href="#powered-by-ai-research">AI research</a> ·
+  <a href="#technologies--credits">Technologies & credits</a> ·
   <a href="#get-started">Get started</a> ·
   <a href="#architecture">Architecture</a>
 </p>
@@ -43,17 +43,17 @@ MotionAI in use with [FusionVRM](https://github.com/takago/FusionVRM).
 - **Autonomous behavior** — Plan and generate the next action using LLMs and motion understanding.
 - **Shared SDK and local deployment** — Unity and StereoKit adapters, a common C# core, and locally hosted AI backends.
 
-## Powered by AI Research
+## Technologies & Credits
 
 MotionAI integrates the following research models and AI technologies.
 
-| Technology (official project) | Developers / researchers | Role |
-| --- | --- | --- |
-| [ARDY](https://research.nvidia.com/labs/sil/projects/ardy/) (SIGGRAPH 2026) | NVIDIA Research / ETH Zürich (Zhao et al.) | Pose-conditioned motion generation |
-| [MG-MotionLLM](https://github.com/BizhuWu/MG-MotionLLM) (CVPR 2025) | Shenzhen University, University of Nottingham (including Ningbo China), National University of Singapore and Sun Yat-sen University (Wu et al.) | Motion understanding and description |
-| [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR) | NaturalPad / LAAS-CNRS (Adjel, Chalabi, Bonnet) | 3D human pose estimation |
-| [RF-DETR](https://github.com/roboflow/rf-detr) (ICLR 2026) | Roboflow and collaborators (Robinson et al.) | Person detection |
-| [Silero VAD](https://github.com/snakers4/silero-vad) | Silero Team | Speech activity detection |
+| Developers & Research Institutions | Technology | Role | Publication Venue |
+| --- | --- | --- | --- |
+| NVIDIA Research / ETH Zürich (Zhao et al.) | [ARDY](https://research.nvidia.com/labs/sil/projects/ardy/) | Pose-conditioned motion generation | SIGGRAPH 2026 |
+| Shenzhen University, University of Nottingham (including Ningbo China), National University of Singapore and Sun Yat-sen University (Wu et al.) | [MG-MotionLLM](https://github.com/BizhuWu/MG-MotionLLM) | Motion understanding and description | CVPR 2025 |
+| NaturalPad / LAAS-CNRS (Adjel, Chalabi, Bonnet) | [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR) | 3D human pose estimation | — |
+| Roboflow and collaborators (Robinson et al.) | [RF-DETR](https://github.com/roboflow/rf-detr) | Person detection | ICLR 2026 |
+| Silero Team | [Silero VAD](https://github.com/snakers4/silero-vad) | Speech activity detection | — |
 
 InstantHMR builds on Meta's [SAM 3D Body](https://github.com/facebookresearch/sam-3d-body) annotations and [MHR](https://github.com/facebookresearch/MHR) body model.
 
