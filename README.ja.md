@@ -13,6 +13,7 @@
 
 MotionAIは，生成AIを使って3Dキャラクターの身体を動かすためのオープンソースプロジェクトです．テキスト・音声・カメラ映像から動作を生成し，既存の動作を理解したり，キャラクターを自律的に動かしたりできます．
 
+TAKAGO LAB. が開発しています．
 
 ## デモ動画
 
@@ -63,16 +64,7 @@ Samplesから **Quick Start** または **Full Demo** を選択してインポ�
 
 ## システム構成
 
-```mermaid
-flowchart TD
-    U[Unity] --> SDK[MotionAI-DotNet SDK]
-    S[StereoKit / Android] --> SDK
-    SDK <-->|API / streaming| E[VRM-Motion-Engine]
-    F[FusionVRM] <--> E
-    W[WebConsole] <--> E
-    E --> T[テキスト・音声・映像から動作生成]
-    E --> R[動作の認識・説明]
-```
+![MotionAIの構成：UnityとStereoKitは共通SDKを利用し，FusionVRMはEngineに直接接続．EngineにはWebConsoleが含まれ，4つのモーションAIバックエンドを管理する．](assets/motionai-architecture-ja.png)
 
 EngineはAI推論とモーション処理を担当します．MotionAI-DotNetはUnityとStereoKitで利用できる共通C#ライブラリ，アダプター，サンプル，デモを提供します．FusionVRMはEngineを利用する独立したデスクトップアプリです．
 

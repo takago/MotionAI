@@ -64,16 +64,7 @@ Local sample animation playback does not require an AI server. AI-powered genera
 
 ## How it works
 
-```mermaid
-flowchart TD
-    U[Unity] --> SDK[MotionAI-DotNet SDK]
-    S[StereoKit / Android] --> SDK
-    SDK <-->|API / streaming| E[VRM-Motion-Engine]
-    F[FusionVRM] <--> E
-    W[WebConsole] <--> E
-    E --> T[Text / voice / video to motion]
-    E --> R[Motion to text]
-```
+![MotionAI architecture: Unity and StereoKit use MotionAI-DotNet; FusionVRM connects directly to VRM-Motion-Engine, which includes WebConsole and manages four motion AI backends.](assets/motionai-architecture-en.png)
 
 The Engine handles AI inference and motion services. MotionAI-DotNet provides a shared C# core, platform adapters, samples and demos for Unity and StereoKit. FusionVRM is a separate desktop application using the Engine.
 
