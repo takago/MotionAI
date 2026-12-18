@@ -2,7 +2,7 @@
   <img src="assets/motionai-logo.png" alt="MotionAI" width="600">
 </p>
 
-<h3 align="center">生成AIで，3Dキャラクターに命を吹き込む．</h3>
+<h3 align="center">自然に動く3Dキャラクターのためのプラットフォーム</h3>
 <p align="center"><strong>Unity · VR / MR · デスクトップ · Android</strong></p>
 <p align="center">
   <a href="README.md">English</a> ·
@@ -29,11 +29,10 @@ MotionAIは，ゲームやVR・MR空間，デスクトップで3Dキャラクタ
 
 [FusionVRM](https://github.com/takago/FusionVRM) でのMotionAIの利用例です．
 
-| FusionVRM デモ 1 | FusionVRM デモ 2 |
-| :---: | :---: |
-| [![FusionVRM デモ 1](https://i.ytimg.com/vi/Lx7I9qF3LtU/hqdefault.jpg)](https://youtu.be/Lx7I9qF3LtU) | [![FusionVRM デモ 2](https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg)](https://youtu.be/i430Kyqmqnw) |
-| [YouTubeで見る](https://youtu.be/Lx7I9qF3LtU) | [YouTubeで見る](https://youtu.be/i430Kyqmqnw) |
-| VRMキャラクター：[VRoid Studio サンプルアバターA](https://hub.vroid.com/characters/2843975675147313744/models/5644550979324015604)（VRoid Project / pixiv） | |
+<p align="center">
+  <a href="https://youtu.be/i430Kyqmqnw"><img src="https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg" alt="FusionVRM デモ" width="480"></a>
+</p>
+<p align="center"><a href="https://youtu.be/i430Kyqmqnw">YouTubeで見る</a></p>
 
 ## 主な機能
 

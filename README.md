@@ -2,7 +2,7 @@
   <img src="assets/motionai-logo.png" alt="MotionAI" width="600">
 </p>
 
-<h3 align="center">Generative AI brings 3D characters to life.</h3>
+<h3 align="center">A platform for naturally moving 3D characters</h3>
 <p align="center"><strong>Unity · VR / MR · Desktop · Android</strong></p>
 <p align="center">
   <a href="README.ja.md">日本語</a> ·
@@ -29,11 +29,10 @@ MotionAI is an open-source motion AI platform for 3D characters in games, VR/MR 
 
 MotionAI in use with [FusionVRM](https://github.com/takago/FusionVRM).
 
-| FusionVRM Demo 1 | FusionVRM Demo 2 |
-| :---: | :---: |
-| [![FusionVRM demo 1](https://i.ytimg.com/vi/Lx7I9qF3LtU/hqdefault.jpg)](https://youtu.be/Lx7I9qF3LtU) | [![FusionVRM demo 2](https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg)](https://youtu.be/i430Kyqmqnw) |
-| [Watch on YouTube](https://youtu.be/Lx7I9qF3LtU) | [Watch on YouTube](https://youtu.be/i430Kyqmqnw) |
-| VRM character: [VRoid Studio AvatarSample_A](https://hub.vroid.com/characters/2843975675147313744/models/5644550979324015604) (VRoid Project / pixiv) | |
+<p align="center">
+  <a href="https://youtu.be/i430Kyqmqnw"><img src="https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg" alt="FusionVRM demo" width="480"></a>
+</p>
+<p align="center"><a href="https://youtu.be/i430Kyqmqnw">Watch on YouTube</a></p>
 
 ## Key features
 
