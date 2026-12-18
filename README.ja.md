@@ -21,6 +21,7 @@ TAKAGO LAB. が開発しています．
 | :---: | :---: |
 | [![MotionAI デモ 1](https://i.ytimg.com/vi/Lx7I9qF3LtU/hqdefault.jpg)](https://youtu.be/Lx7I9qF3LtU) | [![MotionAI デモ 2](https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg)](https://youtu.be/i430Kyqmqnw) |
 | [YouTubeで見る](https://youtu.be/Lx7I9qF3LtU) | [YouTubeで見る](https://youtu.be/i430Kyqmqnw) |
+| VRMキャラクター：[VRoid Studio サンプルアバターA](https://hub.vroid.com/characters/2843975675147313744/models/5644550979324015604)（VRoid Project） | |
 
 ## MotionAIでできること
 
