@@ -64,9 +64,9 @@ Samplesから **Quick Start** または **Full Demo** を選択してインポ�
 
 ## システム構成
 
-![MotionAIの構成：UnityとStereoKitは共通SDKを利用し，FusionVRMはEngineに直接接続．EngineにはWebConsoleが含まれ，4つのモーションAIバックエンドを管理する．](assets/motionai-architecture-ja.png)
+![MotionAIの構成：UnityとStereoKitのアプリは各Adapterを介してMotionAI Coreを利用．FusionVRMは独立したクライアント．EngineはモーションAIバックエンドを管理し，LLM・ASRと連携する．](assets/motionai-architecture-ja.png)
 
-EngineはAI推論とモーション処理を担当します．MotionAI-DotNetはUnityとStereoKitで利用できる共通C#ライブラリ，アダプター，サンプル，デモを提供します．FusionVRMはEngineを利用する独立したデスクトップアプリです．
+EngineはAI推論とモーション処理を担当します．MotionAI-DotNetはUnityとStereoKitで利用できる共通C#ライブラリ，アダプター，サンプル，デモを提供します．各アプリケーションは対応するAdapterを介して共通Coreを利用します．FusionVRMはEngineを利用する独立したデスクトップアプリです．EngineはOpenAI互換のLLM／ASRサービスと連携し，多言語処理・自律行動・音声認識を支援します．図は機能上の連携関係を示しており，個々のネットワーク経路は省略しています．
 
 ## 関連プロジェクト
 

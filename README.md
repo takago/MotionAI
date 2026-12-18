@@ -64,9 +64,9 @@ Local sample animation playback does not require an AI server. AI-powered genera
 
 ## How it works
 
-![MotionAI architecture: Unity and StereoKit use MotionAI-DotNet; FusionVRM connects directly to VRM-Motion-Engine, which includes WebConsole and manages four motion AI backends.](assets/motionai-architecture-en.png)
+![MotionAI architecture: Unity and StereoKit apps use their respective adapters and MotionAI Core. FusionVRM connects independently to the Engine, which integrates four motion AI backends and external LLM and ASR services.](assets/motionai-architecture-en.png)
 
-The Engine handles AI inference and motion services. MotionAI-DotNet provides a shared C# core, platform adapters, samples and demos for Unity and StereoKit. FusionVRM is a separate desktop application using the Engine.
+The Engine handles AI inference and motion services. MotionAI-DotNet provides a shared C# core, platform adapters, samples and demos for Unity and StereoKit. Each application uses the shared core through its platform adapter. FusionVRM is a separate desktop application using the Engine. The Engine integrates OpenAI-compatible LLM and ASR services for multilingual processing, autonomous planning and speech recognition. The diagram shows logical integration rather than detailed network paths.
 
 ## Projects
 
