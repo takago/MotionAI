@@ -3,21 +3,37 @@
 </p>
 
 <h3 align="center">生成AIで，3Dキャラクターに命を吹き込む．</h3>
+<p align="center"><strong>Unity · VR / MR · デスクトップ · Android</strong></p>
 
 <p align="center">
   <a href="README.md">English</a> ·
+  <a href="#対応プラットフォーム">対応環境</a> ·
   <a href="#デモ動画">デモ動画</a> ·
   <a href="#使ってみる">使ってみる</a> ·
   <a href="#システム構成">システム構成</a>
 </p>
 
-MotionAIは，生成AIを使って3Dキャラクターの身体を動かすためのオープンソースプロジェクトです．テキスト・音声・カメラ映像から動作を生成し，既存の動作を理解したり，キャラクターを自律的に動かしたりできます．
+MotionAIは，**ゲームやVR・MR空間，デスクトップで3Dキャラクターを生成AIによって動かすためのオープンソース基盤**です．自然言語や音声，カメラ映像からモーションを生成し，キャラクターを自律的に動かすこともできます．
 
-TAKAGO LAB. が開発しています．
+UnityやStereoKit向けのSDKを使えば，自分の3Dアプリケーションにも組み込めます．TAKAGO LAB. が開発しています．
+
+## 対応プラットフォーム
+
+| Unity — ゲーム・3Dアプリ開発 | StereoKit — VR・MR空間 |
+| :--- | :--- |
+| Humanoidに生成AIによるモーションを適用．自分のゲームや3Dアプリに動作生成・自律動作を組み込めます． | OpenXRを利用したVR・MR空間にキャラクターを配置し，AIによる動作を体験できます．デスクトップのシミュレータでも試せます． |
+| [Unity SDK・サンプル・デモ](https://github.com/takago/MotionAI-DotNet#readme) · [導入方法](#unityでの導入) | [StereoKit SDK・XRデモ](https://github.com/takago/MotionAI-DotNet#readme) |
+| **Android — モバイル3Dデモ** | **FusionVRM — デスクトップAI** |
+| StereoKitを利用したAndroid ARM64向けの実験版デモをAPKで配布しています． | デスクトップのAIキャラクターに生成モーションを適用する応用アプリです． |
+| [APKをダウンロード](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0) | [FusionVRMを見る](https://github.com/takago/FusionVRM) |
+
+Unity・StereoKitのSDK，アダプター，サンプル，デモは [MotionAI-DotNet](https://github.com/takago/MotionAI-DotNet) に統合されています．AIによる生成・認識には設定済みのVRM-Motion-Engineが必要です．Android実機や個別のXR機器での動作保証については，各リリースの注意事項を参照してください．
 
 ## デモ動画
 
-以下は，デスクトップAIキャラクターアプリ [FusionVRM](https://github.com/takago/FusionVRM) でMotionAIを利用しているときのデモです．
+以下の2本は対応環境のうちFusionVRMでの利用例です．
+
+デスクトップAIキャラクターアプリ [FusionVRM](https://github.com/takago/FusionVRM) でMotionAIによる動作をご覧ください．
 
 | FusionVRM デモ 1 | FusionVRM デモ 2 |
 | :---: | :---: |
@@ -44,8 +60,8 @@ VRMAは，Humanoidの動作を扱うVRM Animation形式です．対応するAI�
 | やりたいこと | 導入先 |
 | --- | --- |
 | ブラウザでモーションAIを試す | [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine) — 付属のWebConsole |
-| UnityでHumanoidを動かす | [Unity SDK・デモ](https://github.com/takago/MotionAI-DotNet) — Package Managerから導入 |
-| デスクトップ・XRで試す，開発する | [StereoKit Adapter・デモ](https://github.com/takago/MotionAI-DotNet) — ソースからビルド |
+| Unityのゲーム・3DアプリにAI動作を組み込む | [Unity SDK・デモ](https://github.com/takago/MotionAI-DotNet) — Package Managerから導入 |
+| VR・MR空間でキャラクターを動かす（StereoKit / OpenXR） | [StereoKit Adapter・デモ](https://github.com/takago/MotionAI-DotNet) — ソースからビルド |
 | Androidで試す | [実験版ARM64 APKのダウンロード](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0) |
 | デスクトップAIキャラクターを使う | [FusionVRM](https://github.com/takago/FusionVRM) — 独立したデスクトップアプリ |
 | 自分のC#アプリを開発する | [MotionAI-DotNet SDK](https://github.com/takago/MotionAI-DotNet)・[NuGet配布ファイル](https://github.com/takago/MotionAI-DotNet/releases) |
@@ -59,6 +75,10 @@ https://github.com/takago/MotionAI-DotNet.git#upm-v0.3.0
 ```
 
 Samplesから **Quick Start** または **Full Demo** を選択してインポートできます．サンプルを追加せずにSDKだけを利用することも可能です．詳細は[SDKのREADME](https://github.com/takago/MotionAI-DotNet)を参照してください．
+
+### VR・MR空間で試す（StereoKit）
+
+[MotionAI-DotNet](https://github.com/takago/MotionAI-DotNet) の導入手順に沿ってSDKをビルドした後，デスクトップで `make run`，対応するOpenXR環境では `make xr` でデモを起動できます．Android ARM64向けの実験版は [GitHub Release](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0) から入手できます．
 
 ### サーバは必要？
 

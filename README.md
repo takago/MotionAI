@@ -3,21 +3,35 @@
 </p>
 
 <h3 align="center">Generative AI brings 3D characters to life.</h3>
+<p align="center"><strong>Unity · VR / MR · Desktop · Android</strong></p>
 
 <p align="center">
   <a href="README.ja.md">日本語</a> ·
+  <a href="#supported-platforms">Platforms</a> ·
   <a href="#see-it-in-action">Videos</a> ·
   <a href="#get-started">Get started</a> ·
   <a href="#how-it-works">Architecture</a>
 </p>
 
-MotionAI connects generative AI to the body motion of 3D characters. Create movement from text, speech or camera input, understand existing motion, and let characters move autonomously.
+MotionAI is an **open-source motion AI platform for 3D characters in games, VR/MR spaces and desktop applications**. Generate movement from text, speech or camera input, understand existing motion, and let characters move autonomously.
 
-An open-source project by TAKAGO LAB.
+Integrate these capabilities into your own 3D applications with the Unity or StereoKit SDK. Developed by TAKAGO LAB.
+
+## Supported platforms
+
+| Unity — Games and 3D applications | StereoKit — VR and MR spaces |
+| :--- | :--- |
+| Apply AI-generated motion to Humanoid characters. Integrate motion generation and autonomous behavior into your own games and 3D applications. | Bring AI-driven characters into VR and MR spaces using OpenXR, or try the desktop simulator. |
+| [Unity SDK, samples and demo](https://github.com/takago/MotionAI-DotNet#readme) · [Install](#unity-install-the-sdk) | [StereoKit SDK and XR demo](https://github.com/takago/MotionAI-DotNet#readme) |
+| **Android — Mobile 3D demo** | **FusionVRM — Desktop AI** |
+| Try the experimental StereoKit-based Android ARM64 demo distributed as an APK. | See generated motion in action in a standalone desktop AI character application. |
+| [Download the APK](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0) | [Explore FusionVRM](https://github.com/takago/FusionVRM) |
+
+The Unity and StereoKit SDKs, adapters, samples and demos are maintained together in [MotionAI-DotNet](https://github.com/takago/MotionAI-DotNet). AI generation and recognition require a configured VRM-Motion-Engine. Check release notes for Android device and XR hardware validation status.
 
 ## See it in action
 
-Both videos demonstrate MotionAI in use with [FusionVRM](https://github.com/takago/FusionVRM), a desktop AI character application.
+These two videos show one of the supported use cases: MotionAI in use with [FusionVRM](https://github.com/takago/FusionVRM), a desktop AI character application.
 
 | FusionVRM Demo 1 | FusionVRM Demo 2 |
 | :---: | :---: |
@@ -44,8 +58,8 @@ Choose the environment in which you want to use MotionAI.
 | I want to… | Start here |
 | --- | --- |
 | Try motion AI in a web browser | [VRM-Motion-Engine](https://github.com/takago/VRM-Motion-Engine) — bundled WebConsole |
-| Animate a Unity Humanoid | [Unity SDK and demos](https://github.com/takago/MotionAI-DotNet) — install via Unity Package Manager |
-| Build or try a desktop / XR app | [StereoKit adapter and demo](https://github.com/takago/MotionAI-DotNet) — build from source |
+| Integrate AI motion into Unity games and 3D apps | [Unity SDK and demos](https://github.com/takago/MotionAI-DotNet) — install via Unity Package Manager |
+| Animate characters in VR / MR spaces (StereoKit / OpenXR) | [StereoKit adapter and demo](https://github.com/takago/MotionAI-DotNet) — build from source |
 | Try the Android demo | [Download the experimental ARM64 APK](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0) |
 | Use a desktop AI character | [FusionVRM](https://github.com/takago/FusionVRM) — standalone desktop application |
 | Build my own C# application | [MotionAI-DotNet SDK](https://github.com/takago/MotionAI-DotNet) · [NuGet files on GitHub](https://github.com/takago/MotionAI-DotNet/releases) |
@@ -59,6 +73,10 @@ https://github.com/takago/MotionAI-DotNet.git#upm-v0.3.0
 ```
 
 Choose **Quick Start** or **Full Demo** from Samples if you want to try the examples. The SDK can also be used without importing either sample. See the [SDK documentation](https://github.com/takago/MotionAI-DotNet) for details.
+
+### VR / MR: try the StereoKit demo
+
+Follow the [MotionAI-DotNet](https://github.com/takago/MotionAI-DotNet) setup and build instructions. Run `make run` for desktop mode or `make xr` in a compatible OpenXR environment. An experimental Android ARM64 APK is available from [GitHub Releases](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0).
 
 ### Do I need a server?
 
