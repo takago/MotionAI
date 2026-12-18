@@ -9,6 +9,7 @@
   <a href="README.ja.md">日本語</a> ·
   <a href="#supported-platforms">Platforms</a> ·
   <a href="#see-it-in-action">Videos</a> ·
+  <a href="#powered-by-ai-research">AI research</a> ·
   <a href="#get-started">Get started</a> ·
   <a href="#how-it-works">Architecture</a>
 </p>
@@ -38,6 +39,24 @@ These two videos show one of the supported use cases: MotionAI in use with [Fusi
 | [![FusionVRM demo 1](https://i.ytimg.com/vi/Lx7I9qF3LtU/hqdefault.jpg)](https://youtu.be/Lx7I9qF3LtU) | [![FusionVRM demo 2](https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg)](https://youtu.be/i430Kyqmqnw) |
 | [Watch on YouTube](https://youtu.be/Lx7I9qF3LtU) | [Watch on YouTube](https://youtu.be/i430Kyqmqnw) |
 | VRM character: [VRoid Studio AvatarSample_A](https://hub.vroid.com/characters/2843975675147313744/models/5644550979324015604) (VRoid Project) | |
+
+## Powered by AI Research
+
+MotionAI brings together research models and practical AI components in a unified motion platform for games, VR/MR and other 3D applications.
+
+| AI technology | Role in MotionAI | Backend |
+| --- | --- | --- |
+| [NVIDIA ARDY](https://research.nvidia.com/labs/sil/projects/ardy/) · SIGGRAPH 2026 | Full-body motion generation from natural language with pose constraints | [text-to-vrma](https://github.com/takago/text-to-vrma) |
+| [MG-MotionLLM](https://github.com/BizhuWu/MG-MotionLLM) · CVPR 2025 | Motion understanding and natural-language descriptions | [vrma-to-text](https://github.com/takago/vrma-to-text) |
+| [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR) | 3D human pose estimation from video | [video-to-vrma](https://github.com/takago/video-to-vrma) |
+| [RF-DETR](https://github.com/roboflow/rf-detr) · ICLR 2026 | Person detection in video | video-to-vrma |
+| [Silero VAD](https://github.com/snakers4/silero-vad) | Speech activity detection | [voice-to-vrma](https://github.com/takago/voice-to-vrma) |
+| OpenAI-compatible ASR | Transcription of spoken instructions | voice-to-vrma via configured API |
+| OpenAI-compatible LLM | Multilingual prompt processing and autonomous behavior planning | Configured API integration |
+
+**What MotionAI adds:** a shared pose representation, pose-conditioned transitions, continuous motion generation, motion understanding, autonomous behavior and reusable platform adapters. These make the research technologies accessible from Unity, StereoKit, VR/MR and desktop applications through a common motion service.
+
+The LLM and ASR endpoints are configurable, not tied to a single model or provider. We acknowledge the upstream researchers and developers; their code, weights and assets retain their own licenses and usage conditions. See each backend and upstream project for details.
 
 ## What can MotionAI do?
 

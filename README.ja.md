@@ -9,6 +9,7 @@
   <a href="README.md">English</a> ·
   <a href="#対応プラットフォーム">対応環境</a> ·
   <a href="#デモ動画">デモ動画</a> ·
+  <a href="#採用ai技術--powered-by-ai-research">採用AI技術</a> ·
   <a href="#使ってみる">使ってみる</a> ·
   <a href="#システム構成">システム構成</a>
 </p>
@@ -40,6 +41,24 @@ Unity・StereoKitのSDK，アダプター，サンプル，デモは [MotionAI-D
 | [![FusionVRM デモ 1](https://i.ytimg.com/vi/Lx7I9qF3LtU/hqdefault.jpg)](https://youtu.be/Lx7I9qF3LtU) | [![FusionVRM デモ 2](https://i.ytimg.com/vi/i430Kyqmqnw/hqdefault.jpg)](https://youtu.be/i430Kyqmqnw) |
 | [YouTubeで見る](https://youtu.be/Lx7I9qF3LtU) | [YouTubeで見る](https://youtu.be/i430Kyqmqnw) |
 | VRMキャラクター：[VRoid Studio サンプルアバターA](https://hub.vroid.com/characters/2843975675147313744/models/5644550979324015604)（VRoid Project） | |
+
+## 採用AI技術 — Powered by AI Research
+
+MotionAIは，複数のAI研究成果と実用的なAIコンポーネントを統合し，ゲームやVR・MR空間などの3Dアプリケーションで利用できるモーションAI基盤を実現しています．
+
+| AI技術 | MotionAIでの役割 | バックエンド |
+| --- | --- | --- |
+| [NVIDIA ARDY](https://research.nvidia.com/labs/sil/projects/ardy/) · SIGGRAPH 2026 | 自然言語と姿勢条件に基づく全身モーション生成 | [text-to-vrma](https://github.com/takago/text-to-vrma) |
+| [MG-MotionLLM](https://github.com/BizhuWu/MG-MotionLLM) · CVPR 2025 | モーションの認識・自然言語による説明 | [vrma-to-text](https://github.com/takago/vrma-to-text) |
+| [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR) | 映像からの3D人体姿勢推定 | [video-to-vrma](https://github.com/takago/video-to-vrma) |
+| [RF-DETR](https://github.com/roboflow/rf-detr) · ICLR 2026 | 映像内の人物検出 | video-to-vrma |
+| [Silero VAD](https://github.com/snakers4/silero-vad) | 発声区間の検出 | [voice-to-vrma](https://github.com/takago/voice-to-vrma) |
+| OpenAI互換ASR | 音声指示の文字起こし | voice-to-vrmaから設定済みAPIを利用 |
+| OpenAI互換LLM | 多言語の指示処理・自律行動の計画 | 設定済みAPIとの連携 |
+
+**MotionAIが実現するもの：** 共通姿勢表現，現在姿勢を考慮した動作遷移，連続モーション生成，動作認識，自律動作，再利用可能なプラットフォーム別アダプターです．これらの研究技術を共通のモーションサービスにまとめることで，Unity，StereoKit，VR・MR，デスクトップアプリから利用できるようにしています．
+
+LLM・ASRは接続先を変更でき，特定のモデルやサービスに限定されません．元の研究者・開発者に敬意を表します．各技術のコード，モデル重み，素材にはそれぞれのライセンスと利用条件が適用されます．詳細は各バックエンドと開発元を参照してください．
 
 ## MotionAIでできること
 
