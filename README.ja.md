@@ -23,9 +23,13 @@ MotionAIは，ゲームやVR・MR空間，デスクトップで3Dキャラクタ
 | [SDK・サンプル・デモ](https://github.com/takago/MotionAI-DotNet) · [導入方法](#unity) | [SDK・XRデモ](https://github.com/takago/MotionAI-DotNet) · [導入方法](#stereokit) |
 | **Android — モバイル3Dデモ** | **FusionVRM — デスクトップAI** |
 | StereoKitベースのAndroid ARM64向け実験版． | MotionAIを活用したデスクトップAIキャラクターアプリ． |
-| [APKダウンロード](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0) | [FusionVRM](https://github.com/takago/FusionVRM) |
+| [APKダウンロード](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.7.2) | [FusionVRM](https://github.com/takago/FusionVRM) |
 
 ## デモ動画
+
+![StereoKitとUnityで動作する共通デモアバターMilo](assets/motionai-stereokit-unity-demo.png)
+
+共通SDKとVRM-Motion-Engineを利用するMiloの実行例．左：StereoKit（デスクトップシミュレータ），右：Unity Full Demo．
 
 [FusionVRM](https://github.com/takago/FusionVRM) でのMotionAIの利用例です．
 
@@ -60,6 +64,8 @@ LLM・ASRはOpenAI互換APIで接続します（多言語処理・行動計画�
 
 **関連技術：** [Unity](https://unity.com/)（Unity Technologies），[StereoKit](https://github.com/StereoKit/StereoKit)（Nick Klingensmith・コミュニティ），[OpenXR](https://www.khronos.org/openxr/)（Khronos Group），[VRM / VRMA](https://vrm.dev/)（VRMコンソーシアム）．
 
+UnityでのVRM 1.0・GLB・glTFの読み込みには [UniVRM / UniGLTF](https://github.com/vrm-c/UniVRM)（MIT）を利用しています．VRMコンソーシアムならびにUniVRMの開発者・コントリビューターの皆様に深く感謝します．
+
 各研究者・開発者に感謝します．コード・モデル重み・素材には個別のライセンスが適用されます．
 
 ## 使ってみる
@@ -75,14 +81,14 @@ AIによる生成・認識・自律動作には，設定済みの[VRM-Motion-Eng
 Package Managerの **Install package from git URL** から導入します．
 
 ```text
-https://github.com/takago/MotionAI-DotNet.git#upm-v0.3.0
+https://github.com/takago/MotionAI-DotNet.git#upm-v0.7.2
 ```
 
 必要に応じてSamplesから **Quick Start** または **Full Demo** をインポートします．
 
 ### StereoKit
 
-[SDKの手順](https://github.com/takago/MotionAI-DotNet)に従ってビルドし，`make run`（デスクトップ），または対応OpenXR環境で `make xr` を実行します．Android実験版は[APK](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0)で配布しています．
+[SDKの手順](https://github.com/takago/MotionAI-DotNet)に従ってビルドし，`make run`（デスクトップ），または対応OpenXR環境で `make xr` を実行します．Android実験版は[APK](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.7.2)で配布しています．
 
 ## システム構成
 
@@ -102,7 +108,7 @@ https://github.com/takago/MotionAI-DotNet.git#upm-v0.3.0
 
 ## 開発状況・ライセンス
 
-開発中のプロジェクトです．SDK v0.3.0ではAndroid実機とUnity IL2CPP/AOTは未検証です．NuGetファイルはGitHub Releaseで配布しています（nuget.org未登録）．旧Unity／StereoKit版はMotionAI-DotNetに統合済みです．
+開発中のプロジェクトです．Android実機とUnity IL2CPP/AOTは未検証です．NuGetファイルはGitHub Releaseで配布しています（nuget.org未登録）．旧Unity／StereoKit版はMotionAI-DotNetに統合済みです．
 
 このリポジトリはポータルです（一括インストーラではありません）．要件・手順・ライセンスの詳細は各リポジトリへ．ポータルは[MIT License](LICENSE)です．
 

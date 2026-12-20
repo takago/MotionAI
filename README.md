@@ -23,9 +23,13 @@ MotionAI is an open-source motion AI platform for 3D characters in games, VR/MR 
 | [SDK, samples and demos](https://github.com/takago/MotionAI-DotNet) · [Install](#unity) | [SDK and XR demo](https://github.com/takago/MotionAI-DotNet) · [Setup](#stereokit) |
 | **Android — Mobile 3D demo** | **FusionVRM — Desktop AI** |
 | Experimental StereoKit-based demo for Android ARM64. | A desktop AI character application powered by MotionAI. |
-| [Download APK](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0) | [FusionVRM](https://github.com/takago/FusionVRM) |
+| [Download APK](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.7.2) | [FusionVRM](https://github.com/takago/FusionVRM) |
 
 ## See it in action
+
+![Milo running in StereoKit and Unity](assets/motionai-stereokit-unity-demo.png)
+
+Milo in two environments using the shared SDK and VRM-Motion-Engine. Left: StereoKit (desktop simulator); right: Unity Full Demo.
 
 MotionAI in use with [FusionVRM](https://github.com/takago/FusionVRM).
 
@@ -60,6 +64,8 @@ Configurable OpenAI-compatible LLM and ASR APIs provide multilingual processing,
 
 **Related technologies:** [Unity](https://unity.com/) (Unity Technologies), [StereoKit](https://github.com/StereoKit/StereoKit) (Nick Klingensmith and contributors), [OpenXR](https://www.khronos.org/openxr/) (Khronos Group), and [VRM / VRMA](https://vrm.dev/) (VRM Consortium).
 
+The Unity demo uses [UniVRM / UniGLTF](https://github.com/vrm-c/UniVRM) (MIT) for VRM 1.0 and GLB/glTF import. We gratefully acknowledge the VRM Consortium and the UniVRM developers and contributors.
+
 We thank the upstream researchers and developers. Their code, model weights and assets retain their respective licenses.
 
 ## Get started
@@ -75,14 +81,14 @@ AI generation, recognition and autonomous motion require a configured [VRM-Motio
 In Package Manager, select **Install package from git URL** and enter:
 
 ```text
-https://github.com/takago/MotionAI-DotNet.git#upm-v0.3.0
+https://github.com/takago/MotionAI-DotNet.git#upm-v0.7.2
 ```
 
 Optionally import **Quick Start** or **Full Demo** from Samples.
 
 ### StereoKit
 
-Build using the [SDK instructions](https://github.com/takago/MotionAI-DotNet). Run `make run` for desktop mode or `make xr` in a compatible OpenXR environment. The experimental Android demo is available as an [APK](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.3.0).
+Build using the [SDK instructions](https://github.com/takago/MotionAI-DotNet). Run `make run` for desktop mode or `make xr` in a compatible OpenXR environment. The experimental Android demo is available as an [APK](https://github.com/takago/MotionAI-DotNet/releases/tag/v0.7.2).
 
 ## Architecture
 
@@ -102,7 +108,7 @@ Logical architecture; detailed network paths are omitted.
 
 ## Status and license
 
-Under active development. Android device operation and Unity IL2CPP/AOT are unverified for SDK v0.3.0. NuGet packages are distributed via GitHub Releases, not nuget.org. The former standalone Unity and StereoKit projects have moved to MotionAI-DotNet.
+Under active development. Android device operation and Unity IL2CPP/AOT remain unverified. NuGet packages are distributed via GitHub Releases, not nuget.org. The former standalone Unity and StereoKit projects have moved to MotionAI-DotNet.
 
 This repository is a portal, not an installer. See individual repositories for requirements, setup and license details. The portal uses the [MIT License](LICENSE).
 
